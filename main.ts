@@ -42,6 +42,14 @@ if (
   );
 }
 
+// Beginner-joke guard: short enough to land cold, and
+// clean - no profanity, politics or put-downs, so the
+// line stays friendly for a first-time teller.
+const words = entry.split(/\s+/).length;
+if (words > 30 || /\b(damn|hell|stupid|idiot)\b/i.test(entry)) {
+  throw new Error(`entry must stay short and clean, got ${words} words`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outDir, { recursive: true });
 const outFile = join(outDir, 'entry.txt');
